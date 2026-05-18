@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Web Authenticator">
-  <rect width="512" height="512" rx="96" fill="#16120a" />
-  <rect x="44" y="44" width="424" height="424" rx="78" fill="#2a2112" stroke="#ffb21a" stroke-width="18" />
-  <path d="M175 235v-37a81 81 0 0 1 150-40" fill="none" stroke="#ffd36b" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" />
-  <rect x="135" y="225" width="242" height="168" rx="42" fill="none" stroke="#ffd36b" stroke-width="34" />
-  <path d="M256 297v39" stroke="#ffd36b" stroke-width="34" stroke-linecap="round" />
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="6" y="6" width="52" height="52" rx="12" fill="black"/>
+<path d="M23.9669 28.3163V25.798C24.0175 24.069 24.6249 22.4025 25.6987 21.0464C26.7725 19.6902 28.2554 18.7169 29.9267 18.2712C31.5981 17.8255 33.3687 17.9312 34.9751 18.5726C36.5816 19.214 37.9381 20.3568 38.843 21.8311" stroke="#FFD36B" stroke-width="3.3719" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M39.8347 28.4757H24.1653C21.8649 28.4757 20 30.3406 20 32.641V40.9716C20 43.272 21.8649 45.1369 24.1653 45.1369H39.8347C42.1351 45.1369 44 43.272 44 40.9716V32.641C44 30.3406 42.1351 28.4757 39.8347 28.4757Z" stroke="#FFD36B" stroke-width="3.3719"/>
+<path d="M32 35.6162V39.484Z" fill="black"/>
+<path d="M32 35.6162V39.484" stroke="#FFD36B" stroke-width="3.3719" stroke-linecap="round"/>
 </svg>
