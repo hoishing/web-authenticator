@@ -36,17 +36,18 @@ function getNowSeconds() {
   return Math.ceil(Date.now() / 1000);
 }
 
-function isFuzzyMatch(value: string, query: string) {
-  const normalizedValue = value.toLocaleLowerCase();
-  const normalizedQuery = query.trim().toLocaleLowerCase();
+function normalizeSearchText(value: string) {
+  return value
+    .toLocaleLowerCase()
+    .replace(/[^\p{Letter}\p{Number}]+/gu, " ")
+    .trim();
+}
+
+function isFuzzyTokenMatch(value: string, token: string) {
   let valueIndex = 0;
 
-  if (!normalizedQuery) {
-    return true;
-  }
-
-  for (const character of normalizedQuery) {
-    valueIndex = normalizedValue.indexOf(character, valueIndex);
+  for (const character of token) {
+    valueIndex = value.indexOf(character, valueIndex);
 
     if (valueIndex === -1) {
       return false;
@@ -56,6 +57,17 @@ function isFuzzyMatch(value: string, query: string) {
   }
 
   return true;
+}
+
+function isFuzzyMatch(value: string, query: string) {
+  const normalizedValue = normalizeSearchText(value);
+  const queryTokens = normalizeSearchText(query).split(/\s+/).filter(Boolean);
+
+  if (queryTokens.length === 0) {
+    return true;
+  }
+
+  return queryTokens.every((token) => isFuzzyTokenMatch(normalizedValue, token));
 }
 
 function isTotpValid(secret: string) {

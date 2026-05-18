@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const sampleImport = [
   "otpauth://totp/GitHub:hoishing?secret=GN5XTWHRJIE2QW5O&issuer=GitHub",
+  "otpauth://totp/Google:hoishing?secret=JBSWY3DPEHPK3PXP&issuer=Google",
   "otpauth://totp/NVIDIA:hoishing%40gmail.com?secret=IFYFG6SRNR5EOYJNKEWVIMSFPBEDCZSB&issuer=NVIDIA",
 ].join("\n");
 
@@ -49,6 +50,7 @@ test("imports, filters, edits, deletes, persists, and exposes PWA metadata", asy
   });
 
   await expect(page.getByText("GitHub:hoishing")).toBeVisible();
+  await expect(page.getByText("Google:hoishing")).toBeVisible();
   await expect(page.getByText("NVIDIA:hoishing@gmail.com")).toBeVisible();
   await expect(page.getByLabel("Remaining seconds")).toHaveText(/^\d+s$/);
   await expect(page.getByRole("columnheader", { name: "Actions" })).toBeVisible();
@@ -87,10 +89,28 @@ test("imports, filters, edits, deletes, persists, and exposes PWA metadata", asy
     passcodeIsCompact: true,
   });
 
+  await page.getByLabel("Search records").fill("google hoishing");
+  await expect(page.getByText("Google:hoishing")).toBeVisible();
+  await expect(page.getByText("GitHub:hoishing")).toBeHidden();
+  await expect(page.getByText("NVIDIA:hoishing@gmail.com")).toBeHidden();
+
+  await page.getByLabel("Search records").fill("hoishing google");
+  await expect(page.getByText("Google:hoishing")).toBeVisible();
+  await expect(page.getByText("GitHub:hoishing")).toBeHidden();
+  await expect(page.getByText("NVIDIA:hoishing@gmail.com")).toBeHidden();
+
   await page.getByLabel("Search records").fill("nvhg");
   await expect(page.getByText("NVIDIA:hoishing@gmail.com")).toBeVisible();
   await expect(page.getByText("GitHub:hoishing")).toBeHidden();
+  await expect(page.getByText("Google:hoishing")).toBeHidden();
 
+  await page.getByLabel("Search records").fill("missing record");
+  await expect(page.getByText("No records match the search.")).toBeVisible();
+  await expect(page.getByText("GitHub:hoishing")).toBeHidden();
+  await expect(page.getByText("Google:hoishing")).toBeHidden();
+  await expect(page.getByText("NVIDIA:hoishing@gmail.com")).toBeHidden();
+
+  await page.getByLabel("Search records").fill("nvhg");
   await page.getByRole("button", { name: "Edit NVIDIA:hoishing@gmail.com" }).click();
   await page.getByLabel("Edit description for NVIDIA:hoishing@gmail.com").fill("NVIDIA work");
   await page.getByRole("button", { name: "Save description" }).click();
