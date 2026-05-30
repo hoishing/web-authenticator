@@ -489,3 +489,7 @@ test("exports imported records as otpauth text", async ({ page }) => {
   expect(text).toContain("otpauth://totp/GitHub%3Ahoishing?secret=GN5XTWHRJIE2QW5O");
   expect(text).toContain("otpauth://totp/NVIDIA%3Ahoishing%40gmail.com?secret=IFYFG6SRNR5EOYJNKEWVIMSFPBEDCZSB");
 });
+
+test("focuses the search box on startup", async ({ page }) => {
+  await expect(page.getByLabel("Search records")).toBeFocused();
+});

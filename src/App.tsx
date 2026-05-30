@@ -87,6 +87,7 @@ export function App() {
   const [epoch, setEpoch] = useState(getNowSeconds);
   const [isLoading, setIsLoading] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const remainingSeconds = countdown(epoch);
 
@@ -102,6 +103,10 @@ export function App() {
     refreshRecords()
       .catch((error) => showNotice({ tone: "error", message: String(error) }))
       .finally(() => setIsLoading(false));
+  }, []);
+
+  useEffect(() => {
+    searchInputRef.current?.focus();
   }, []);
 
   useEffect(() => {
@@ -244,7 +249,7 @@ export function App() {
         <SearchField className="search-field" aria-label="Search records" value={query} onChange={setQuery}>
           <SearchField.Group>
             <Search size={16} aria-hidden="true" />
-            <SearchField.Input placeholder="Search..." />
+            <SearchField.Input ref={searchInputRef} placeholder="Search..." />
             <SearchField.ClearButton />
           </SearchField.Group>
         </SearchField>
