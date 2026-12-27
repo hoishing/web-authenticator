@@ -84,6 +84,16 @@ Recommended static-host settings:
 - Output directory: `dist`
 - SPA fallback: serve `index.html` for navigation requests.
 
+### Cloudflare Pages
+
+The Pages project is not connected to Git, so pushing to `main` does not deploy. Build and upload manually:
+
+```sh
+bun run build && bunx wrangler pages deploy dist --project-name web-authenticator --branch main
+```
+
+If the Cloudflare session has expired, run `bunx wrangler login` first.
+
 ## Import And Export Format
 
 Import accepts plain text files with one `otpauth://totp/` URL per line:
