@@ -19,7 +19,7 @@ The app stores TOTP secrets in the current browser's IndexedDB database, generat
 - Add TOTP records with a description and Base32 secret.
 - Generate and copy current six-digit passcodes.
 - Copy stored secrets when needed for backup or migration.
-- Search records with fuzzy matching against descriptions.
+- Search records with fuzzy matching against descriptions; press `/` to focus the search box.
 - Edit record descriptions.
 - Delete records from local browser storage.
 - Import and export records as `otpauth://totp/...?...` text files.

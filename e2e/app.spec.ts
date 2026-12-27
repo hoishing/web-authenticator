@@ -493,3 +493,19 @@ test("exports imported records as otpauth text", async ({ page }) => {
 test("focuses the search box on startup", async ({ page }) => {
   await expect(page.getByLabel("Search records")).toBeFocused();
 });
+
+test("focuses the search box when pressing / outside a text field", async ({ page }) => {
+  const search = page.getByLabel("Search records");
+  const description = page.getByLabel("New record description");
+
+  await expect(search).toBeFocused();
+  await search.blur();
+  await page.keyboard.press("/");
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("");
+
+  await description.focus();
+  await page.keyboard.press("/");
+  await expect(description).toBeFocused();
+  await expect(description).toHaveValue("/");
+});

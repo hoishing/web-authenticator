@@ -110,6 +110,26 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) {
+        return;
+      }
+
+      // Keep "/" typeable while the user is already in a text field.
+      if (event.target instanceof HTMLElement && event.target.closest("input, textarea, [contenteditable]")) {
+        return;
+      }
+
+      event.preventDefault();
+      searchInputRef.current?.focus();
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  useEffect(() => {
     const intervalId = window.setInterval(() => setEpoch(getNowSeconds()), 1000);
 
     return () => window.clearInterval(intervalId);
